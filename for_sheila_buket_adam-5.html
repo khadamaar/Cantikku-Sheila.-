@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211329">
+<title>For Sheila — A Little Garden</title>
+<style>
+:root{
+  --night:#1b1024; --plum:#321b3b; --pink:#e99bc1; --cream:#fff1dc;
+  --gold:#e8d19a; --ink:#3d2940;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden; color:#f8eaf3;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(139,69,128,.48),transparent 42%),
+    radial-gradient(ellipse at 50% 78%,rgba(104,55,113,.32),transparent 48%),
+    radial-gradient(ellipse at 8% 18%,rgba(88,48,102,.28),transparent 32%),
+    radial-gradient(ellipse at 92% 62%,rgba(91,45,102,.25),transparent 34%),
+    linear-gradient(155deg,#160d20 0%,#28142f 38%,#351b3b 58%,#1a1025 100%);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.62;z-index:0;
+  background-image:
+    radial-gradient(#ffe5f4 1.2px,transparent 1.8px),
+    radial-gradient(#e8d19a 1.1px,transparent 1.8px),
+    radial-gradient(rgba(255,205,232,.55) 1px,transparent 2px);
+  background-size:83px 91px,137px 149px,211px 197px;
+  background-position:10px 15px,45px 70px,88px 32px;
+  animation:twinkle 5s ease-in-out infinite alternate;
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.38;
+  background:
+    radial-gradient(ellipse at 50% 48%,transparent 0 25%,rgba(228,157,205,.055) 25.2% 25.5%,transparent 25.8% 31%,rgba(228,157,205,.035) 31.2% 31.5%,transparent 31.8%),
+    radial-gradient(ellipse at 50% 48%,rgba(225,155,202,.12),transparent 52%);
+}
+@keyframes twinkle{from{opacity:.18}to{opacity:.65}}
+.sparkle-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.sparkle{position:absolute;top:-20px;color:#f8d8ee;text-shadow:0 0 10px #f6b7dc;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(260deg);opacity:.05}}
+main{position:relative;z-index:2;width:min(100%,900px);margin:auto;padding:42px 20px 60px;text-align:center}
+.eyebrow{font:600 11px/1.8 Arial,sans-serif;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(48px,10vw,88px);font-weight:400;line-height:1.02;margin:22px 0 18px;color:#fff4ed;letter-spacing:-.045em}
+h1 em{color:#e99bc1;font-style:italic}
+.subtitle{font:clamp(15px,3vw,21px)/1.8 Arial,sans-serif;color:#e4d4e2;max-width:590px;margin:0 auto}
+.garden{width:min(100%,760px);margin:24px auto 0;position:relative;filter:drop-shadow(0 18px 35px rgba(0,0,0,.2))}
+.garden:before{content:"";position:absolute;width:80%;height:70%;left:10%;top:12%;border:1px solid rgba(238,199,224,.1);border-radius:50%;box-shadow:0 0 0 25px rgba(238,199,224,.025),0 0 0 50px rgba(238,199,224,.018)}
+#bouquet{width:100%;height:auto;overflow:visible;position:relative}
+.stem{fill:none;stroke:#527d59;stroke-width:7;stroke-linecap:round}
+.leaf{fill:#628c69;stroke:#8db27c;stroke-width:2}
+.bouquet-sway{transform-box:fill-box;transform-origin:50% 94%;animation:breeze 5.8s ease-in-out infinite alternate}
+.flower{transform-box:fill-box;transform-origin:50% 88%;animation:petalSway 4.8s ease-in-out infinite alternate}
+.flower:nth-of-type(3n){animation-duration:5.7s}
+.flower:nth-of-type(4n){animation-delay:-2.1s}
+@keyframes breeze{from{transform:rotate(-1.15deg) translateX(-2px)}to{transform:rotate(1.15deg) translateX(2px)}}
+@keyframes petalSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.bouquet-sway,.flower{animation:none!important}}
+.wrap{fill:url(#paper);stroke:#f7c9dc;stroke-width:5;stroke-linejoin:round}
+.wrap-fold{fill:#f5b8d0;opacity:.55}
+.ribbon{fill:none;stroke:#a64c7e;stroke-width:13;stroke-linecap:round}
+.bow{fill:#a64c7e}
+.cta{
+  margin:10px auto 0;border:1px solid rgba(255,220,238,.65);border-radius:60px;
+  padding:19px 34px;min-width:min(330px,90%);color:#fff7f3;
+  background:linear-gradient(120deg,#d77eaa,#b95e91);box-shadow:0 10px 30px #10081788,inset 0 1px 0 #ffffff66;
+  font:700 13px Arial,sans-serif;letter-spacing:.16em;cursor:pointer;
+  transition:transform .25s,filter .25s;
+}
+.cta:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.hint{font:12px Arial,sans-serif;letter-spacing:.14em;color:#cdb6cb;margin-top:22px}
+.divider{width:105px;height:2px;background:var(--gold);opacity:.8;margin:52px auto 0}
+footer{font:11px Arial,sans-serif;letter-spacing:.25em;color:#a994ae;margin:65px 0 10px}
+.overlay{
+  position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:18px;
+  background:rgba(13,7,19,.78);backdrop-filter:blur(9px);
+}
+.overlay.show{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mail-stage{width:min(100%,520px);text-align:center}
+.envelope{
+  position:relative;width:min(88vw,410px);height:270px;margin:0 auto 22px;cursor:pointer;
+  border-radius:8px;background:linear-gradient(145deg,#f7d7e4,#eab5cf);
+  box-shadow:0 24px 65px #0008;perspective:900px;overflow:hidden;
+  border:1px solid #ffeaf4;
+}
+.env-back{position:absolute;inset:0;background:linear-gradient(135deg,#e8afc9,#f8dce8)}
+.env-left,.env-right{position:absolute;inset:0;z-index:2}
+.env-left{clip-path:polygon(0 0,52% 52%,0 100%);background:#f5c9da}
+.env-right{clip-path:polygon(100% 0,48% 52%,100% 100%);background:#edbad0}
+.env-bottom{position:absolute;inset:0;z-index:3;clip-path:polygon(0 100%,50% 42%,100% 100%);background:linear-gradient(20deg,#d98fb2,#f4c6d9)}
+.env-flap{position:absolute;inset:0;z-index:4;clip-path:polygon(0 0,100% 0,50% 62%);background:linear-gradient(160deg,#fbe3ed,#e9b3cc);transform-origin:top;transition:transform .8s;filter:drop-shadow(0 3px 4px #a75b7a55)}
+.seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#b85e8d;color:#fff1e8;display:grid;place-items:center;font-size:26px;box-shadow:0 3px 10px #87456a55;transition:opacity .3s}
+.envelope.opened .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.opened .seal{opacity:0}
+.stage-caption{font:13px Arial,sans-serif;letter-spacing:.08em;color:#f1d9e8}
+.letter{
+  display:none;position:relative;width:min(94vw,590px);max-height:78vh;overflow:auto;
+  padding:clamp(25px,6vw,48px);text-align:center;color:var(--ink);
+  background:linear-gradient(135deg,#fff8ef,#f8e9df);border:1px solid #e9d0c3;
+  box-shadow:0 25px 80px #0009;border-radius:4px;
+}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #d8bcae;pointer-events:none}
+.letter.show{display:block;animation:paperIn .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes paperIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.letter h2{font-size:clamp(29px,6vw,42px);font-style:italic;font-weight:400;color:#bd7196;margin:4px 0 24px}
+.letter p{position:relative;font:clamp(14px,2.8vw,17px)/1.9 Arial,sans-serif;margin:0 0 22px}
+.signature{font-size:clamp(21px,4vw,27px)!important;font-style:italic;color:#a76c80;margin-top:30px!important}
+.close{margin-top:24px;min-width:0;padding:14px 25px;font-size:11px}
+.back{background:transparent;border:1px solid #f0c9df;border-radius:40px;color:#f8eaf3;padding:12px 22px;font:12px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+@media(max-width:520px){main{padding-top:34px}.garden{margin-top:12px}.divider{margin-top:35px}.letter{max-height:82vh}}
+
+.music-card{
+  width:min(100%,440px);margin:24px auto 8px;padding:15px;
+  border:1px solid rgba(242,194,221,.28);border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,220,239,.11),rgba(117,69,119,.16));
+  box-shadow:0 12px 32px rgba(8,3,15,.22),inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);
+}
+.music-label{
+  margin:0 0 11px;color:#f1d7e7;
+  font:600 10px/1.7 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+}
+.music-card iframe{
+  display:block;width:100%;height:152px;border:0;border-radius:14px;
+  background:#24142b;
+}
+.music-note{
+  margin:10px 0 0;color:#cdb6cb;
+  font:11px/1.6 Arial,sans-serif;letter-spacing:.04em;
+}
+@media(max-width:360px){.music-card{padding:10px}.music-card iframe{height:152px}}
+
+</style>
+</head>
+<body>
+<div class="sparkle-layer" id="sparkles"></div>
+<main>
+  <div class="eyebrow">A little garden, just for you</div>
+  <h1>For <em>Sheila.</em></h1>
+  <p class="subtitle">Satu buket kecil untuk seseorang<br>yang selalu punya tempat istimewa di hati.</p>
+
+  <section class="music-card" aria-label="Pemutar lagu Cantik dari Kahitna">
+    <p class="music-label">A song for you, Sheila ♡</p>
+    <iframe
+      title="Kahitna — Cantik, Spotify player"
+      src="https://open.spotify.com/embed/track/7dkpR6xV6OMmBO49NbpGCp?utm_source=generator&theme=0&start=58"
+      width="100%" height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="eager">
+    </iframe>
+    <p class="music-note">Lagu dimulai dari bagian reff yang Adam pilih ♡ Tekan ▶ untuk memutar.</p>
+  </section>
+
+  <div class="garden">
+    <svg id="bouquet" viewBox="0 0 900 790" role="img" aria-label="Buket romantis berisi banyak tulip, mawar, lily, dan bunga pastel">
+      <defs>
+        <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe1eb"/><stop offset=".48" stop-color="#eeafd0"/><stop offset="1" stop-color="#c76f9f"/></linearGradient>
+        <linearGradient id="paperLight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3f6"/><stop offset="1" stop-color="#eaa8c8"/></linearGradient>
+      </defs>
+      <g class="bouquet-sway">
+        <g id="stems"></g>
+        <g id="flowers"></g>
+        <path class="wrap" d="M112 455 Q450 535 788 455 L650 685 Q450 765 250 685 Z"/>
+        <path d="M112 455 L365 535 L250 685 L185 570 Z" fill="url(#paperLight)" stroke="#f8d5e4" stroke-width="4"/>
+        <path d="M788 455 L535 535 L650 685 L715 570 Z" fill="#d987b0" opacity=".65" stroke="#f8d5e4" stroke-width="4"/>
+        <path d="M185 475 L450 570 L250 685 L205 565 Z" fill="#f9d5e3" opacity=".72" stroke="#fff0f5" stroke-width="3"/>
+        <path d="M715 475 L450 570 L650 685 L695 565 Z" fill="#e99fc2" opacity=".78" stroke="#fff0f5" stroke-width="3"/>
+        <path d="M300 495 L450 570 L600 495 L555 705 Q450 740 345 705Z" fill="#f3bfd5" opacity=".7" stroke="#fff0f5" stroke-width="3"/>
+        <path d="M135 460 Q450 535 765 460" fill="none" stroke="#fff2f7" stroke-width="7" opacity=".9"/>
+        <path d="M230 500 L325 700 M670 500 L575 700" stroke="#fff5f8" stroke-width="4" opacity=".65"/>
+        <path d="M450 650 C365 590 310 655 390 690 C420 704 440 680 450 665 C460 680 480 704 510 690 C590 655 535 590 450 650Z" fill="#bd5d91" stroke="#f4b7d1" stroke-width="4"/>
+        <path d="M450 657 C395 615 365 652 405 674 C425 686 440 670 450 660 C460 670 475 686 495 674 C535 652 505 615 450 657Z" fill="none" stroke="#f8c9df" stroke-width="7"/>
+        <path d="M433 681 L467 681 L450 735 Z" fill="#a94e80" stroke="#e9a4c4" stroke-width="3"/>
+        <path d="M420 679 L315 750 L350 685Z M480 679 L585 750 L550 685Z" fill="#bd5d91" stroke="#e9a4c4" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+  <button class="cta" id="openBtn">BUKA SURAT KECILKU ✧</button>
+  <div class="hint">ada sesuatu yang ingin kusampaikan untukmu ♡</div>
+  <div class="divider"></div>
+  <footer>MADE ESPECIALLY FOR SHEILA · FROM ADAM · 2026</footer>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="mail-stage" id="mailStage">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Buka amplop surat">
+      <div class="env-back"></div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div><div class="seal">♡</div>
+    </div>
+    <div class="stage-caption">Sebuah surat kecil, khusus untuk Sheila ♡<br><br>ketuk amplopnya untuk membuka</div>
+    <button class="back" id="cancelBtn">KEMBALI</button>
+  </div>
+  <article class="letter" id="letter">
+    <div class="eyebrow" style="color:#b18475">a note from adam</div>
+    <h2>Untuk kamu, Sheila.</h2>
+    <p>Aku mungkin nggak selalu punya cara paling sempurna untuk menunjukkan rasa sayangku. Tapi satu hal yang ingin selalu kamu tahu: kehadiranmu adalah bagian indah yang ingin terus aku syukuri. Semoga hari-harimu selalu punya alasan untuk tersenyum, seperti bunga yang tetap mekar meski musim berganti.</p>
+    <p>Kalau suatu hari dunia terasa melelahkan, semoga kamu ingat bahwa ada seseorang yang selalu berharap hal-hal baik datang kepadamu.</p>
+    <p class="signature">with all my love ♡</p>
+    <button class="cta close" id="closeLetter">TUTUP SURAT ✧</button>
+  </article>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const stems=document.getElementById('stems'), flowers=document.getElementById('flowers');
+const palette=[
+ ['#f3a8c5','#f8c6d8','#bd668c'],['#eaa8d2','#f8d9eb','#a95d91'],
+ ['#f6d5a0','#fff0c9','#d69b57'],['#c9b3ee','#e7d9ff','#9274c6'],
+ ['#f4b7a8','#ffddd0','#c87575'],['#f5d5df','#fff0f4','#b86b8b']
+];
+// Posisi kepala bunga disusun rapat seperti buket florist, bukan menyebar acak.
+const spots=[
+ [450,145],[365,180],[535,180],[270,225],[635,225],[185,285],[720,285],
+ [330,260],[465,245],[565,270],[405,330],[510,345],[255,355],[650,355],
+ [155,390],[745,390],[345,405],[455,405],[565,405],[235,305],[685,310],
+ [300,165],[600,165],[390,290],[520,300],[180,345],[710,345],[285,390],
+ [625,395],[430,365],[485,190],[215,245],[675,245],[370,370]
+];
+const types=['tulip','rose','daisy','lily','peony','tulip','rose','daisy','lily','peony','rose','tulip','daisy','lily','peony','rose','tulip'];
+function svgEl(tag,attrs,parent){const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));parent.appendChild(n);return n}
+spots.forEach(([x,y],i)=>{
+ const type=types[i%types.length], size=(i%5===0?1.04:(i%3===0?.91:.97));
+ const baseX=300+(i%8)*43, baseY=545;
+ const cx=(baseX+x)/2 + ((i%2)?30:-30), cy=(baseY+y)/2+24;
+ // One complete flower stem is kept together, so it sways as a real sprig.
+ const plant=svgEl('g',{class:'plant',transform:`translate(${baseX} ${baseY})`},stems);
+ svgEl('path',{d:`M0 0 Q${cx-baseX} ${cy-baseY} ${x-baseX} ${y-baseY+12}`,class:'stem'},plant);
+ if(i%2===0){const lx=(x-baseX)*.47,ly=(y-baseY)*.47;svgEl('path',{d:`M${lx} ${ly} q-38 -30 -54 -2 q20 34 54 2Z`,class:'leaf'},plant)}
+ if(i%3===1){const lx=(x-baseX)*.63,ly=(y-baseY)*.63;svgEl('path',{d:`M${lx} ${ly} q40 -32 55 -3 q-22 34 -55 3Z`,class:'leaf'},plant)}
+ // Outer group handles placement/size; inner group handles the wind animation.
+ const holder=svgEl('g',{transform:`translate(${x} ${y}) scale(${size})`},flowers);
+ const g=svgEl('g',{class:'flower',style:`animation-delay:${-(i%8)*.32}s`},holder);
+ const [a,b,c]=palette[i%palette.length];
+ if(type==='tulip'){
+  svgEl('path',{d:'M-27 18 Q-39 -8 -24 -34 Q-10 -23 0 -37 Q12 -22 25 -35 Q40 -8 27 18 Q0 40 -27 18Z',fill:a,stroke:c,'stroke-width':2},g);
+  svgEl('path',{d:'M-15 12 Q-8 -7 0 -25 Q9 -5 15 12',fill:'none',stroke:b,'stroke-width':5,'stroke-linecap':'round'},g);
+ }else if(type==='rose'){
+  for(let k=0;k<10;k++){const ang=k*36;svgEl('ellipse',{cx:0,cy:-19,rx:14,ry:24,fill:k%2?b:a,stroke:c,'stroke-width':1.5,transform:`rotate(${ang})`},g)}
+  svgEl('circle',{r:16,fill:a,stroke:c,'stroke-width':2},g);
+  svgEl('path',{d:'M-11 2 C-20 -13 1 -22 12 -11 C24 2 5 17 -7 9 C-17 2 -7 -9 2 -7 C10 -5 8 4 2 4',fill:'none',stroke:'#fff0e9','stroke-width':4,'stroke-linecap':'round'},g);
+ }else if(type==='lily'){
+  for(let k=0;k<6;k++){svgEl('ellipse',{cx:0,cy:-23,rx:12,ry:31,fill:k%2?a:b,stroke:c,'stroke-width':1.8,transform:`rotate(${k*60})`},g)}
+  svgEl('circle',{r:9,fill:'#e9b44e'},g);
+  for(let k=0;k<5;k++)svgEl('circle',{cx:Math.cos(k*1.25)*13,cy:Math.sin(k*1.25)*13,r:2.5,fill:'#b36c52'},g);
+ }else{
+  const count=type==='daisy'?12:14;
+  for(let k=0;k<count;k++){const angle=k*360/count;svgEl('ellipse',{cx:0,cy:type==='daisy'?-22:-20,rx:type==='daisy'?9:13,ry:type==='daisy'?22:25,fill:k%2?b:a,stroke:c,'stroke-width':1.4,transform:`rotate(${angle})`},g)}
+  svgEl('circle',{r:type==='daisy'?11:14,fill:type==='daisy'?'#e9b94f':'#e8a64b',stroke:'#fff0d8','stroke-width':2},g);
+ }
+});
+const sparkles=document.getElementById('sparkles');
+for(let i=0;i<42;i++){
+ const s=document.createElement('span');s.className='sparkle';s.textContent=['✧','✦','·','♡','✴','✿','❀','✧'][i%8];
+ s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(7+Math.random()*12)+'s';
+ s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(9+Math.random()*16)+'px';
+ s.style.setProperty('--drift',((Math.random()-.5)*130)+'px');sparkles.appendChild(s);
+}
+const overlay=document.getElementById('overlay'), envelope=document.getElementById('envelope');
+const stage=document.getElementById('mailStage'), letter=document.getElementById('letter');
+document.getElementById('openBtn').addEventListener('click',()=>{overlay.classList.add('show');stage.style.display='block';letter.classList.remove('show');letter.style.display='none';envelope.classList.remove('opened')});
+function openEnvelope(){envelope.classList.add('opened');setTimeout(()=>{stage.style.display='none';letter.style.display='block';requestAnimationFrame(()=>letter.classList.add('show'))},650)}
+envelope.addEventListener('click',openEnvelope);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
+document.getElementById('cancelBtn').addEventListener('click',()=>overlay.classList.remove('show'));
+document.getElementById('closeLetter').addEventListener('click',()=>overlay.classList.remove('show'));
+overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.classList.remove('show')});
+</script>
+</body>
+</html>
